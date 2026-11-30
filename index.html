@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le nostre idee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2fb;--card:#fff;--ink:#1b2340;--mut:#6b7392;--acc:#ff4f7b;--teal:#12b5a6;--sun:#ffc93c;--line:#dfe5f4}
+@media(prefers-color-scheme:dark){:root{--bg:#10142a;--card:#1a2040;--ink:#f1f3ff;--mut:#a3abd0;--line:#2b3360}}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.4 'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:110px}
+h1,h2,.t{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 16px 6px}
+h1{font-size:30px;font-weight:800}
+#who{color:var(--mut);font-size:14px}
+#q{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px 16px;scrollbar-width:none}
+.c{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.c.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px;padding:10px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer}
+.ph{aspect-ratio:4/5;background:linear-gradient(135deg,var(--teal),var(--acc)) center/cover;position:relative;display:grid;place-items:center;font-size:48px}
+.tag{position:absolute;left:8px;top:8px;background:var(--sun);color:#1b2340;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.hb{position:absolute;right:8px;top:8px;border:0;background:rgba(255,255,255,.92);color:#1b2340;border-radius:99px;padding:4px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.dl{position:absolute;left:8px;bottom:8px;background:var(--teal);color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.info{padding:10px 12px 12px}.info b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;line-height:1.15}
+.info small{color:var(--mut);display:block;margin-top:4px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:50px 10px}
+#add{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:34px;box-shadow:0 8px 22px rgba(255,79,123,.45);cursor:pointer}
+.sheet{position:fixed;inset:0;background:rgba(10,14,35,.55);display:none;align-items:flex-end;z-index:20}
+.sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:560px;margin:0 auto;max-height:92dvh;overflow:auto;border-radius:28px 28px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+.pic{aspect-ratio:16/10;border-radius:18px;background:center/cover;margin-bottom:12px}
+h2{font-size:26px;line-height:1.1}.mut{color:var(--mut)}
+dl{margin:12px 0}dl div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}dt{flex:none}dd{overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.b{flex:1 1 auto;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 14px;border-radius:14px;font:inherit;font-weight:500;cursor:pointer}
+.b.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style></head><body>
+<header><h1>Le nostre idee</h1><p id="who"></p><input id="q" type="search" placeholder="Cerca un posto, una città…"></header>
+<nav id="fc"></nav><nav id="fs"></nav>
+<main id="grid"></main>
+<button id="add" aria-label="Nuova idea">+</button>
+<div class="sheet" id="sd"><div class="panel" id="dp"></div></div>
+<div class="sheet" id="sf"><form class="panel" id="fm">
+<h2 id="ft">Nuova idea</h2>
+<label>Titolo</label><input name="titolo" required placeholder="Es. Parco indoor Wunpark">
+<label>Link reel / TikTok</label><input name="link" type="url" placeholder="https://…">
+<label>Foto (dalla galleria)</label><input name="file" type="file" accept="image/*">
+<label>…oppure link a un'immagine</label><input name="fotourl" type="url" placeholder="https://…">
+<div class="row"><div><label>Categoria</label><select name="cat"></select></div><div><label>Città</label><input name="citta" placeholder="Shanghai"></div></div>
+<div class="row"><div><label>Costo</label><input name="costo" placeholder="30 € a testa"></div><div><label>Orari</label><input name="orari" placeholder="10:00–22:00"></div></div>
+<label>Indirizzo</label><input name="indirizzo">
+<label>Note</label><textarea name="note" rows="3"></textarea>
+<label>Stato</label><select name="stato"></select>
+<div class="btns"><button type="button" class="b" id="cf">Annulla</button><button class="b p" id="sv">Salva idea</button></div>
+</form></div>
+<div class="sheet" id="sn"><form class="panel" id="nf"><h2>Come ti chiami?</h2><p class="mut">Serve per vedere chi ha aggiunto e votato le idee.</p>
+<input name="n" required maxlength="20" placeholder="Il tuo nome"><div class="btns"><button class="b p">Inizia</button></div></form></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,collection,onSnapshot,addDoc,updateDoc,deleteDoc,doc,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+// ====== INCOLLA QUI I DATI DI FIREBASE (sostituisci tutto l'oggetto) ======
+const firebaseConfig={apiKey:"AIzaSyD9y2Gq8z-KgrasFs-Wt_QGPWWJTNP8EvM",authDomain:"idee-3e652.firebaseapp.com",projectId:"idee-3e652",storageBucket:"idee-3e652.firebasestorage.app",messagingSenderId:"368519659094",appId:"1:368519659094:web:627f570465714db6c285f7"};
+// ===========================================================================
+const $=s=>document.querySelector(s);
+const CATS=[["🍜","Cibo"],["🎢","Attività"],["📍","Posti"],["🛍️","Shopping"],["🏨","Dormire"],["💡","Info utili"],["✨","Altro"]];
+const STATI=["💭 Da valutare","❤️ Ci piace","🎟️ Prenotato","✅ Fatto"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=u=>/^https?:\/\//i.test(u||"")?u:"";
+const img=i=>/^data:image\/(jpeg|png|webp);base64,/.test(i.foto||"")||url(i.foto)?i.foto:"";
+const emo=c=>(CATS.find(x=>x[1]==c)||["✨"])[0];
+let items=[],cur=null,fc="",fs="",db,me=localStorage.getItem("nome")||"";
+$("#fm").cat.innerHTML=CATS.map(c=>`<option>${c[1]}</option>`).join("");
+$("#fm").stato.innerHTML=STATI.map(s=>`<option>${s}</option>`).join("");
+const open=(s,on=true)=>$(s).classList.toggle("on",on);
+function chips(el,list,val,set){el.innerHTML=[["","Tutte"],...list].map(([k,l])=>`<button class="c ${val==k?"on":""}" data-k="${esc(k)}">${esc(l)}</button>`).join("");
+ el.onclick=e=>{const b=e.target.closest(".c");if(b){set(b.dataset.k);render()}}}
+function render(){
+ chips($("#fc"),CATS.map(c=>[c[1],c[0]+" "+c[1]]),fc,v=>fc=v);
+ chips($("#fs"),[...STATI.map(s=>[s,s]),["dl","📥 Da scaricare"]],fs,v=>fs=v);
+ const q=$("#q").value.toLowerCase();
+ const l=items.filter(i=>(!fc||i.cat==fc)&&(!fs||(fs=="dl"?!i.scaricato:i.stato==fs))&&(!q||[i.titolo,i.citta,i.note,i.indirizzo].join(" ").toLowerCase().includes(q)));
+ $("#grid").innerHTML=l.length?l.map(i=>`<div class="card" data-id="${i.id}"><div class="ph" ${img(i)?`style='background-image:url("${esc(img(i))}")'`:""}>${img(i)?"":emo(i.cat)}<span class="tag">${esc(i.stato)}</span>${i.scaricato?'<span class="dl">📥 Scaricato</span>':""}<button class="hb">${(i.voti||[]).includes(me)?"❤️":"🤍"} ${(i.voti||[]).length}</button></div><div class="info"><b>${esc(i.titolo)}</b><small>${esc([i.citta,i.costo].filter(Boolean).join(" · "))}</small></div></div>`).join(""):`<p class="empty">${items.length?"Nessun risultato con questi filtri.":"Ancora niente qui. Tocca + per aggiungere la prima idea."}</p>`;
+ $("#who").textContent=me?`Ciao ${me}! ${items.length} idee salvate`:"";
+}
+const row=(e,l,v)=>v?`<div><dt>${e}</dt><dd><b>${l}</b><br>${esc(v)}</dd></div>`:"";
+function show(id){const i=items.find(x=>x.id==id);if(!i)return;cur=i;const v=i.voti||[];
+ $("#dp").innerHTML=`${img(i)?`<div class="pic" style='background-image:url("${esc(img(i))}")'></div>`:""}<h2>${emo(i.cat)} ${esc(i.titolo)}</h2><p class="mut">${esc([i.citta,i.cat].filter(Boolean).join(" · "))}</p>
+ <dl>${row("💶","Costo",i.costo)}${row("🕒","Orari",i.orari)}${row("📍","Dove",i.indirizzo)}${row("📝","Note",i.note)}</dl>
+ <div class="btns">${url(i.link)?`<a class="b p" href="${esc(url(i.link))}" target="_blank" rel="noopener">Guarda il reel</a>`:""}${i.indirizzo?`<a class="b" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([i.titolo,i.indirizzo,i.citta].filter(Boolean).join(" "))}" target="_blank" rel="noopener">Apri in Maps</a>`:""}</div>
+ <select id="st">${STATI.map(s=>`<option ${s==i.stato?"selected":""}>${s}</option>`).join("")}</select>
+ <div class="btns"><button class="b" data-a="d">${i.scaricato?"✅ Scaricato sul telefono":"📥 Segna come scaricato"}</button><button class="b" data-a="v">${v.includes(me)?"❤️":"🤍"} ${esc(v.join(", ")||"Mi piace")}</button><button class="b" data-a="e">Modifica</button><button class="b" data-a="x">Elimina</button></div>
+ <small class="mut">Aggiunta da ${esc(i.autore||"?")}</small>`;open("#sd")}
+const vote=id=>{const i=items.find(x=>x.id==id),v=new Set(i.voti||[]);v.has(me)?v.delete(me):v.add(me);updateDoc(doc(db,"idee",id),{voti:[...v]})};
+$("#grid").onclick=e=>{const c=e.target.closest(".card");if(!c)return;e.target.closest(".hb")?vote(c.dataset.id):show(c.dataset.id)};
+$("#dp").onclick=e=>{const a=e.target.dataset.a;if(a=="v")vote(cur.id);if(a=="d")updateDoc(doc(db,"idee",cur.id),{scaricato:!cur.scaricato});if(a=="e")form(cur);
+ if(a=="x"&&confirm("Eliminare questa idea?")){deleteDoc(doc(db,"idee",cur.id));open("#sd",false)}};
+$("#dp").onchange=e=>{if(e.target.id=="st")updateDoc(doc(db,"idee",cur.id),{stato:e.target.value})};
+function form(i){const f=$("#fm");f.reset();cur=i||null;$("#ft").textContent=i?"Modifica idea":"Nuova idea";
+ if(i){for(const k of["titolo","link","cat","citta","costo","orari","indirizzo","note","stato"])f[k].value=i[k]||"";f.fotourl.value=url(i.foto)||""}
+ open("#sd",false);open("#sf")}
+const shrink=f=>new Promise(r=>{const m=new Image;m.onload=()=>{const k=Math.min(1,900/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*k;c.height=m.height*k;c.getContext("2d").drawImage(m,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.72))};m.src=URL.createObjectURL(f)});
+$("#fm").onsubmit=async e=>{e.preventDefault();const f=e.target,v=n=>f[n].value.trim(),b=$("#sv");b.disabled=true;b.textContent="Salvo…";
+ try{let foto=v("fotourl")||(cur&&cur.foto)||"";if(f.file.files[0])foto=await shrink(f.file.files[0]);
+ const d={titolo:v("titolo"),link:v("link"),foto,cat:v("cat"),citta:v("citta"),costo:v("costo"),orari:v("orari"),indirizzo:v("indirizzo"),note:v("note"),stato:v("stato")};
+ cur?await updateDoc(doc(db,"idee",cur.id),d):await addDoc(collection(db,"idee"),{...d,autore:me,voti:[],creato:serverTimestamp()});
+ open("#sf",false)}catch(err){alert("Non sono riuscito a salvare. Controlla la connessione e le regole di Firestore.")}
+ b.disabled=false;b.textContent="Salva idea"};
+$("#cf").onclick=()=>open("#sf",false);
+$("#add").onclick=()=>me?form():open("#sn");
+$("#nf").onsubmit=e=>{e.preventDefault();me=e.target.n.value.trim();localStorage.setItem("nome",me);open("#sn",false);render()};
+document.querySelectorAll(".sheet").forEach(s=>s.onclick=e=>{if(e.target==s&&s.id!="sn")open("#"+s.id,false)});
+addEventListener("keydown",e=>{if(e.key=="Escape")document.querySelectorAll(".sheet.on").forEach(s=>s.classList.remove("on"))});
+$("#q").oninput=render;
+render();if(!me)open("#sn");
+if(!firebaseConfig.projectId){$("#grid").innerHTML='<p class="empty">Manca la configurazione: apri index.html e incolla i dati di Firebase al posto di firebaseConfig.</p>'}
+else{db=getFirestore(initializeApp(firebaseConfig));
+ onSnapshot(query(collection(db,"idee"),orderBy("creato","desc")),s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));render();if($("#sd").classList.contains("on")&&cur)show(cur.id)},
+ ()=>{$("#grid").innerHTML='<p class="empty">Non riesco a leggere i dati. Controlla le regole di Firestore.</p>'})}
+</script></body></html>
